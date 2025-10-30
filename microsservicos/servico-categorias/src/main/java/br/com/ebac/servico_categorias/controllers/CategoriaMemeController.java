@@ -1,7 +1,7 @@
-package br.com.ebac.memelandia.controllers;
+package br.com.ebac.servico_categorias.controllers;
 
-import br.com.ebac.memelandia.entities.CategoriaMeme;
-import br.com.ebac.memelandia.services.ServicoCategoriaMeme;
+import br.com.ebac.servico_categorias.entities.CategoriaMeme;
+import br.com.ebac.servico_categorias.services.ServicoCategoriaMeme;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,7 +22,7 @@ public class CategoriaMemeController {
     }
 
     @PostMapping
-    public CategoriaMeme novaCategoriaMeme(@RequestBody CategoriaMeme categoriaMeme) {
+    public CategoriaMeme novaCategoria(@RequestBody CategoriaMeme categoriaMeme) {
         return servicoCategoriaMeme.novaCategoriaMeme(categoriaMeme);
     }
 }

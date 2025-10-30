@@ -1,6 +1,6 @@
 package br.com.ebac.servico_categorias.entities;
 
-import jakarta.persistence.*;
+import javax.persistence.*;
 import java.sql.Date;
 
 @Entity

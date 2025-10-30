@@ -1,9 +1,8 @@
-package br.com.ebac.memelandia.services;
+package br.com.ebac.servico_categorias.services;
 
-import br.com.ebac.memelandia.entities.CategoriaMeme;
-import br.com.ebac.memelandia.repositories.CategoriaMemeRepository;
+import br.com.ebac.servico_categorias.entities.CategoriaMeme;
+import br.com.ebac.servico_categorias.repositories.CategoriaMemeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -12,18 +11,17 @@ public class ServicoCategoriaMeme {
     @Autowired
     private CategoriaMemeRepository repositorioCategoriaMeme;
 
-    @Value("${servico.usuarios.url}")
-    private String usuariosUrl;
-
     public CategoriaMeme novaCategoriaMeme(CategoriaMeme categoriaMeme) {
-        final String uri = usuariosUrl + "/usuarios/" + categoriaMeme.getUsuarioId();
+        // NOTE: In a real-world scenario, you would use a service discovery mechanism (e.g., Eureka, Consul)
+        // instead of a hardcoded URL. For this example, we'll assume the user service is running on port 8081.
+        final String uri = "http://localhost:8081/usuarios/" + categoriaMeme.getIdUsuario();
         RestTemplate restTemplate = new RestTemplate();
         try {
             restTemplate.getForObject(uri, Object.class);
         } catch (Exception e) {
             // Handle case where user is not found
             // For simplicity, we'll throw an exception, but you might want a more robust error handling strategy.
-            throw new IllegalArgumentException("Usuário com ID " + categoriaMeme.getUsuarioId() + " não encontrado.");
+            throw new IllegalArgumentException("Usuário com ID " + categoriaMeme.getIdUsuario() + " não encontrado.");
         }
 
         return repositorioCategoriaMeme.save(categoriaMeme);

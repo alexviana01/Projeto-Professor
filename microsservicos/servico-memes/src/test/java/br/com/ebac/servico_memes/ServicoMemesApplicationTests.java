@@ -1,4 +1,4 @@
-package br.com.ebac.servico_memes;
+package br.com.ebac.servicomemes;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,6 +1,6 @@
-package br.com.ebac.servico_memes.entities;
+package br.com.ebac.servicomemes.entities;
 
-import jakarta.persistence.*;
+import javax.persistence.*;
 import java.sql.Date;
 
 @Entity

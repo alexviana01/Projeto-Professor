@@ -1,7 +1,7 @@
-package br.com.ebac.memelandia.controllers;
+package br.com.ebac.servicomemes.controllers;
 
-import br.com.ebac.memelandia.entities.Meme;
-import br.com.ebac.memelandia.services.ServicoMeme;
+import br.com.ebac.servicomemes.entities.Meme;
+import br.com.ebac.servicomemes.services.ServicoMeme;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,5 +24,10 @@ public class MemeController {
     @PostMapping
     public Meme novoMeme(@RequestBody Meme meme) {
         return servicoMeme.novoMeme(meme);
+    }
+
+    @GetMapping("/meme-do-dia")
+    public Meme buscaMemeDoDia() {
+        return servicoMeme.findMemeDoDia();
     }
 }
